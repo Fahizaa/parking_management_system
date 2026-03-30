@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">Admin Login</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="card" style="max-width:520px;">
+        <h1 class="h1">Login</h1>
+        <p class="muted">Enter admin username and password.</p>
+        <div class="muted" style="margin-bottom:10px;">
+          Need user login? <a class="pill" style="padding:6px 10px; display:inline-block;" href="./user-login.html">User Portal</a>
+        </div>
+        <div id="msg"></div>
+
+        <form id="loginForm" class="form">
+          <label class="label" for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" required />
+
+          <label class="label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

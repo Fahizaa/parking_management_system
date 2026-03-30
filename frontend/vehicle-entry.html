@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vehicle Entry - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">Vehicle Entry</div>
+          </div>
+        </div>
+        <div class="links">
+          <a class="pill" href="./dashboard.html">Dashboard</a>
+          <a class="pill" href="./vehicle-entry.html">Vehicle Entry</a>
+          <a class="pill" href="./vehicle-exit.html">Vehicle Exit</a>
+          <a class="pill" href="./user-login.html">User Portal</a>
+          <button class="pill" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main class="grid2">
+        <section class="card">
+          <h1 class="h1">Vehicle Entry</h1>
+          <p class="muted">Enter vehicle number and driver name. Slot is assigned automatically.</p>
+          <div id="msg"></div>
+
+          <form id="entryForm" class="form">
+            <label class="label" for="vehicle_number">Vehicle Number</label>
+            <input class="input" id="vehicle_number" placeholder="KA01AB1234" required />
+
+            <label class="label" for="driver_name">Driver Name</label>
+            <input class="input" id="driver_name" placeholder="Student Name" required />
+
+            <button class="btn primary" type="submit">Assign Slot & Save</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="h2">Tip</h2>
+          <div class="muted">
+            If all slots are occupied, the entry request will fail. Add slots from the Dashboard.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

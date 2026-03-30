@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vehicle Exit - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">Vehicle Exit</div>
+          </div>
+        </div>
+        <div class="links">
+          <a class="pill" href="./dashboard.html">Dashboard</a>
+          <a class="pill" href="./vehicle-entry.html">Vehicle Entry</a>
+          <a class="pill" href="./vehicle-exit.html">Vehicle Exit</a>
+          <a class="pill" href="./user-login.html">User Portal</a>
+          <button class="pill" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main class="grid2">
+        <section class="card">
+          <h1 class="h1">Vehicle Exit</h1>
+          <p class="muted">Search by vehicle number and generate fee.</p>
+          <div id="msg"></div>
+
+          <form id="exitForm" class="form">
+            <label class="label" for="vehicle_number">Vehicle Number</label>
+            <input class="input" id="vehicle_number" placeholder="KA01AB1234" required />
+
+            <button class="btn primary" type="submit">Exit & Calculate Fee</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="h2">Fee Rule</h2>
+          <div class="muted">
+            Fee is calculated as: <b>ceil(minutes/60)</b> hours (minimum 1 hour) multiplied by hourly rate.
+            Edit hourly rate in <code>backend/config.js</code>.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

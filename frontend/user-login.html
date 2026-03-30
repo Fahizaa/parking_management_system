@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Login - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">User Login</div>
+          </div>
+        </div>
+        <div class="links">
+          <a class="pill" href="./login.html">Admin Portal</a>
+        </div>
+      </header>
+
+      <main class="card" style="max-width:520px;">
+        <h1 class="h1">User Login</h1>
+        <p class="muted">Login to select slot, choose required time, and pay (simulation).</p>
+        <div id="msg"></div>
+
+        <form id="userLoginForm" class="form">
+          <label class="label" for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" required />
+
+          <label class="label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+
+        <div class="muted" style="margin-top:12px;">
+          Demo user: <b>user / user123</b>
+        </div>
+      </main>
+    </div>
+
+    <script src="./user.js"></script>
+  </body>
+</html>
+

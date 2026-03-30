@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Portal - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">User Portal</div>
+          </div>
+        </div>
+        <div class="links">
+          <a class="pill" href="./login.html">Admin Portal</a>
+          <button class="pill" id="userLogoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div id="msg"></div>
+
+      <main class="grid2">
+        <section class="card">
+          <h1 class="h1">Book Parking Slot</h1>
+          <p class="muted">
+            Select vehicle type and required time, then choose a compatible slot and pay (simulated).
+          </p>
+
+          <form id="bookingForm" class="form">
+            <label class="label" for="vehicle_number">Vehicle Number</label>
+            <input class="input" id="vehicle_number" placeholder="KA01AB1234" required />
+
+            <label class="label" for="driver_name">Driver Name</label>
+            <input class="input" id="driver_name" placeholder="Student Name" required />
+
+            <label class="label" for="vehicle_type">Vehicle Type</label>
+            <select class="input" id="vehicle_type">
+              <option>Bike</option>
+              <option selected>Car</option>
+              <option>SUV</option>
+              <option>Truck</option>
+            </select>
+
+            <label class="label" for="expected_hours">Required time (hours)</label>
+            <input class="input" id="expected_hours" type="number" min="1" max="24" value="1" required />
+
+            <div class="card" style="margin-top:8px;">
+              <div class="muted">Selected slot:</div>
+              <div style="font-weight:900; font-size:18px;" id="selectedSlot">Auto-assign</div>
+              <div class="muted" style="margin-top:8px;">Amount due (after calculation):</div>
+              <div style="font-weight:900; font-size:18px;" id="amountDue">-</div>
+            </div>
+
+            <button class="btn" id="refreshSlotsBtn" type="button">Refresh Slots</button>
+            <button class="btn primary" id="calcBtn" type="submit">Calculate Fee (Create Session)</button>
+            <button class="btn primary" id="payBtn" type="button" disabled>Pay Now (Simulated)</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="h2">Available Compatible Slots</h2>
+          <div class="muted">Green = available. Click a slot to select it. Size shown as (S/M/L).</div>
+          <div id="slots" class="slots"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./user.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - Parking System</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="mark">P</div>
+          <div>
+            <div class="title">Parking Management System</div>
+            <div class="muted">Dashboard</div>
+          </div>
+        </div>
+        <div class="links">
+          <a class="pill" href="./dashboard.html">Dashboard</a>
+          <a class="pill" href="./vehicle-entry.html">Vehicle Entry</a>
+          <a class="pill" href="./vehicle-exit.html">Vehicle Exit</a>
+          <a class="pill" href="./user-login.html">User Portal</a>
+          <button class="pill" id="logoutBtn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div id="msg"></div>
+
+      <main class="grid">
+        <section class="card">
+          <h1 class="h1">Stats</h1>
+          <div class="stats">
+            <div class="stat">
+              <div class="k">Vehicles Parked</div>
+              <div class="v" id="totalVehicles">-</div>
+            </div>
+            <div class="stat">
+              <div class="k">Total Slots</div>
+              <div class="v" id="totalSlots">-</div>
+            </div>
+            <div class="stat">
+              <div class="k">Available</div>
+              <div class="v" id="availableSlots">-</div>
+            </div>
+            <div class="stat">
+              <div class="k">Occupied</div>
+              <div class="v" id="occupiedSlots">-</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <h2 class="h2">Add Slots</h2>
+            <form id="addSlotsForm" class="form">
+              <label class="label" for="slotCount">How many new slots?</label>
+              <input class="input" id="slotCount" type="number" min="1" max="500" placeholder="5" />
+              <label class="label" for="slotSize">Slot size</label>
+              <select class="input" id="slotSize">
+                <option value="S">S (Bike)</option>
+                <option value="M" selected>M (Car)</option>
+                <option value="L">L (SUV/Truck)</option>
+              </select>
+              <button class="btn primary" type="submit">Add</button>
+              <div class="muted">Slots will be created as available.</div>
+            </form>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <h2 class="h2">Remove Slot</h2>
+            <form id="removeSlotForm" class="form">
+              <label class="label" for="removeSlotId">Slot ID to remove</label>
+              <input class="input" id="removeSlotId" type="number" min="1" placeholder="3" />
+              <button class="btn" type="submit">Remove</button>
+              <div class="muted">Only available slots can be removed.</div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="h2">Parking Slots</h2>
+          <div class="muted">Green = available, Red = occupied</div>
+          <div id="slots" class="slots"></div>
+
+          <div style="height:1px;background:rgba(255,255,255,.10);margin:16px 0;"></div>
+          <h2 class="h2">Currently Parked Vehicles</h2>
+          <div class="card" style="padding:0; overflow:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vehicle No</th>
+                  <th>Driver</th>
+                  <th>Slot</th>
+                  <th>Entry Time</th>
+                </tr>
+              </thead>
+              <tbody id="activeVehiclesBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
