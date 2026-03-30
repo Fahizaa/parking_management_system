@@ -1,3 +1,4 @@
+
 # Parking Management System (Express + MySQL)
 
 Simple full-stack microproject.
@@ -34,3 +35,5 @@ Default admin (change for demo):
 
 Default user (change for demo):
 - `user` / `user123`
+=======
+# parking_management_system
